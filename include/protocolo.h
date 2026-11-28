@@ -1,4 +1,4 @@
-/*
+    /*
  * protocolo.h — Definiciones compartidas entre cliente y servidor.
  *
  * Aquí irá el protocolo acordado por el grupo: tipos de mensaje

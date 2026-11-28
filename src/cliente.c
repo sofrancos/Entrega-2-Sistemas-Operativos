@@ -18,6 +18,7 @@
 #include <arpa/inet.h>
 #include <strings.h>
 #include <unistd.h>
+#include <string.h>
 #include <netdb.h>
 
 #include "protocolo.h"
@@ -84,7 +85,7 @@ int main(int argc, char *argv[])
 
     /* 1. ciclo del menú: varias consultas en la misma conexión */
     while (!servidor_caido) {
-        menu_leer_solicitud(&sol);   /* llena tipo, criterio y valor (o MSG_SALIDA) */
+        menu_leer_solicitud(&sol);   /* llena tipo, criterio y valor (o MSG_SALIR) */
 
         if (enviar_solicitud(fd, &sol) == -1) {
             perror("enviar_solicitud");
@@ -93,7 +94,7 @@ int main(int argc, char *argv[])
         }
 
         /* Salida controlada: se espera la confirmación del servidor */
-        if (sol.tipo == MSG_SALIDA) {
+        if (sol.tipo == MSG_SALIR) {
             r = recibir_respuesta(fd, &resp);
             if (r == 1 && resp.tipo == RESP_FIN)
                 printf("Conexión cerrada correctamente.\n");

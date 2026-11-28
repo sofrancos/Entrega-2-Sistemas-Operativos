@@ -1,11 +1,11 @@
-    /*
+/*
  * protocolo.h — Definiciones compartidas entre cliente y servidor.
  *
  * Aquí irá el protocolo acordado por el grupo: tipos de mensaje
  * (consulta, respuesta, sin resultados, terminación), formato de los
  * parámetros y cómo se delimitan los mensajes, teniendo en cuenta que
  * TCP es un flujo de bytes (un send() no equivale a un recv()).
- */
+*/
  
 #ifndef PROTOCOLO_H
 #define PROTOCOLO_H
@@ -20,8 +20,9 @@
 
 
 #include <stddef.h>   /* size_t */
+#include <string.h>
 
-/* Envía exactamente n bytes.
+/* Envía exactamente n bytes.*/
 
 
 /* Tamaños máximos */
@@ -32,6 +33,7 @@
 /* Tipos de solicitud */
 #define MSG_CONSULTA 1
 #define MSG_SALIR   2
+
 /* Criterios de búsqueda, idealmente se van a convertir y a buscar como flotantes*/
 #define CRITERIO_RAZA   1
 #define CRITERIO_EDAD  2

@@ -76,12 +76,12 @@ void menu_leer_solicitud(solicitud_t *sol)
 
         if (leer_linea(opcion, sizeof opcion) == -1) {   /* Ctrl+D */
             printf("\n");
-            sol->tipo = MSG_SALIDA;
+            sol->tipo = MSG_SALIR;
             return;
         }
 
         if (strcmp(opcion, "0") == 0) {
-            sol->tipo = MSG_SALIDA;
+            sol->tipo = MSG_SALIR;
             return;   /* el usuario quiere salir */
         }
 
@@ -96,7 +96,7 @@ void menu_leer_solicitud(solicitud_t *sol)
 
         if (leer_linea(sol->valor, sizeof sol->valor) == -1) {   /* Ctrl+D */
             printf("\n");
-            sol->tipo = MSG_SALIDA;
+            sol->tipo = MSG_SALIR;
             return;
         }
 

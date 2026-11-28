@@ -1,10 +1,11 @@
 # LEEME — Práctica 2: Sockets, hilos y comunicación cliente-servidor
 
-**Grupo:** _(nombre del grupo)_
-**Integrantes:** _(nombre 1)_, _(nombre 2)_, _(nombre 3)_, _(nombre 4)_
+
+**Integrantes:** Sofía Franco, Julián Foglia, Mariana García, Carlos Romero
 
 ## 1. Descripción del dataset
-_(Qué contiene, de dónde sale, tamaño, columnas y criterios de búsqueda elegidos.)_
+Se utilizó el dataset cats_dataset obtenido de https://www.kaggle.com/datasets/waqi786/cats-dataset, este cuenta con 5 columnas que contienen información respecto a la raza, edad, peso, género y color de distintos especímenes de gatos.
+
 
 ## 2. Compilación y ejecución
 ```bash

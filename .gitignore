@@ -1,0 +1,24 @@
+# Binarios y objetos generados por el Makefile
+bin/
+build/
+*.o
+*.out
+servidor
+cliente
+
+# Dataset: es grande, no se sube al repo (ver data/README.md)
+data/*.csv
+!data/muestra.csv
+
+# Salidas de herramientas de observación (guardar lo relevante en docs/)
+*.strace
+strace.*
+core
+core.*
+vgcore.*
+
+# Editores / sistema
+.vscode/
+*.swp
+*~
+.DS_Store

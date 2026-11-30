@@ -36,6 +36,9 @@ static void mostrar_opciones(void)
     printf("  3. Buscar por peso            (ej. 4.5)\n");
     printf("  4. Buscar por color           (ej. Black)\n");
     printf("  5. Buscar por género          (ej. Female)\n");
+    printf("  0. Salir\n");
+    printf("Opción: ");
+    fflush(stdout);
 }
 
 

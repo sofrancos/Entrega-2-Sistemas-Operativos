@@ -6,8 +6,8 @@
 #   make clean      borra binarios y objetos
 
 CC      := gcc
-CFLAGS  := -Wall -Wextra -pedantic -std=c11 -g -D_POSIX_C_SOURCE=200809L -Iinclude -pthread
-LDFLAGS :=
+CFLAGS  := -Wall -Wextra -pedantic -std=c11 -g -D_POSIX_C_SOURCE=200809L -Iinclude
+LDFLAGS := -lm
 # El servidor se enlaza con soporte para hilos POSIX
 THREADS := -pthread
 

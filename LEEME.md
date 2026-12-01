@@ -9,13 +9,13 @@ Se utilizó el dataset cats_dataset obtenido de https://www.kaggle.com/datasets/
 2. Compilación y ejecución
 
 make                                  # compila bin/servidor y bin/cliente
-./bin/servidor <puerto> data/cats-dataset/cats_dataset.csv
+./bin/servidor <puerto> data/cats_dataset.csv
 ./bin/cliente <ip_servidor> <puerto>
 
 
 3. Dirección y puerto utilizados
 
-(Pendiente completar con la IP real del computador servidor y el puerto utilizados en la prueba final entre dos máquinas en red. En pruebas locales se utilizó 127.0.0.1 en el puerto 8081; el puerto por defecto en protocolo.h es 3535.)
+Las pruebas entre dos computadores se hicieron. El servidor corrió en un computador con Ubuntu, IP 192.168.40.17, puerto 3535. El cliente corrió en otro computador con Windows, usando Ubuntu bajo WSL2, en la misma red local (IP 192.168.40.43 vista por el servidor). En el log del servidor, el hilo de atención registró las conexiones desde 192.168.40.43 y no desde 127.0.0.1. El puerto por defecto definido en protocolo.h es 3535.
 
 4. Protocolo de comunicación
 
@@ -90,6 +90,16 @@ El hilo 736271 leyó 136 bytes (solicitud_t), envió 30 respuestas RESP_REGISTRO
 Posteriormente quedó bloqueado en recvfrom(4 <unfinished ...>); al morir el cliente con Ctrl+C, recvfrom retornó 0, el hilo ejecutó close(4) = 0 y finalizó (exited with 0).
 
 Las salidas completas y comandos usados se encuentran documentados en docs/observaciones.md.
+
+Observación 3: Cliente (strace)
+
+Ejecutando strace -e trace=network ./bin/cliente 192.168.40.17 3535 desde el computador con Windows (WSL2) se observó:
+
+- socket() = 3 y connect(3, {sin_port=htons(3535), sin_addr=192.168.40.17}) = 0, la conexión TCP real al otro computador.
+- sendto(3, ..., 136, MSG_NOSIGNAL) por cada solicitud (136 bytes, el tamaño de solicitud_t).
+- Una recvfrom de 1032 bytes por cada respuesta (tamaño de respuesta_t), 30 registros más el RESP_FIN con total = 505.
+- Una lectura parcial: recvfrom(3, ..., 1032) = 648, seguida de recvfrom(3, ..., 384) = 384. Un recv() devolvió menos bytes de los pedidos y recibir_todo repitió la llamada hasta completar el mensaje, lo que confirma que TCP es un flujo de bytes.
+- Al salir con 0, sendto de MSG_SALIR (136 bytes) y recvfrom del RESP_FIN de confirmación.
 
 8. Uso de herramientas de IA
 
